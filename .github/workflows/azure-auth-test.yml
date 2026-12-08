@@ -32,17 +32,26 @@ jobs:
         env:
           SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: |
+          
+      - name: Test Resource Group Access
+        env:
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        run: |
           ACTUAL_ID=$(az account show --query id -o tsv)
 
-          echo "GitHub subscription ID: [$SUBSCRIPTION_ID]"
-          echo "Azure subscription ID:  [$ACTUAL_ID]"
+          echo "GitHub ID length: ${#SUBSCRIPTION_ID}"
+          echo "Azure ID length: ${#ACTUAL_ID}"
 
-          if [ "$SUBSCRIPTION_ID" != "$ACTUAL_ID" ]; then
-            echo "::error::Subscription IDs do not match"
+          if [ "$SUBSCRIPTION_ID" = "$ACTUAL_ID" ]; then
+            echo "Subscription IDs match."
+          else
+            echo "::error::Subscription IDs differ."
+            echo "GitHub ID bytes:"
+            printf '%s' "$SUBSCRIPTION_ID" | od -An -tx1
+            echo "Azure ID bytes:"
+            printf '%s' "$ACTUAL_ID" | od -An -tx1
             exit 1
           fi
-
-          echo "Subscription IDs match."
 
           az group show \
             --name rg-hdp-dev-ci \
@@ -50,4 +59,3 @@ jobs:
             --query "{Name:name,Location:location}" \
             --output table
 
-            --output table
