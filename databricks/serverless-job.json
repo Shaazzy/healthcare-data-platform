@@ -1,0 +1,13 @@
+{
+  "name": "hdp-serverless-bronze",
+  "tasks": [
+    {
+      "task_key": "bronze_ingestion",
+      "notebook_task": {
+        "notebook_path": "/Shared/01_bronze_ingestion",
+        "source": "WORKSPACE"
+      }
+    }
+  ],
+  "max_concurrent_runs": 1
+}

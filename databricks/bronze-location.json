@@ -1,0 +1,6 @@
+{
+  "name": "hdp_bronze_location",
+  "url": "abfss://bronze@sthdpdevrrxszckw.dfs.core.windows.net/",
+  "credential_name": "hdp_adls_credential",
+  "comment": "Healthcare Data Platform Bronze layer"
+}

@@ -1,0 +1,16 @@
+{
+  "cluster_name": "hdp-demo-single-node",
+  "spark_version": "16.4.x-scala2.12",
+  "node_type_id": "Standard_D4as_v7",
+  "num_workers": 0,
+  "spark_conf": {
+    "spark.databricks.cluster.profile": "singleNode",
+    "spark.master": "local[*]",
+    "spark.databricks.delta.properties.defaults.enableDeletionVectors": "false"
+  },
+  "custom_tags": {
+    "ResourceClass": "SingleNode"
+  },
+  "autotermination_minutes": 15,
+  "data_security_mode": "SINGLE_USER"
+}
