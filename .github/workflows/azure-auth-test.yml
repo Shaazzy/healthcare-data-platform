@@ -1,0 +1,40 @@
+
+name: Azure OIDC Authentication Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test-auth:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Azure Login Diagnostic
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Check Azure Identity
+        run: |
+          echo "Checking Azure authentication..."
+          az account show --output json || true
+
+          echo "Checking available subscriptions..."
+          az account list --all --output table
+
+      - name: Test Resource Group Access
+        env:
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          echo "Testing access to existing development resource group..."
+          az group show \
+            --name rg-hdp-dev-ci \
+            --subscription "$SUBSCRIPTION_ID" \
+            --query "{Name:name,Location:location}" \
+            --output table
